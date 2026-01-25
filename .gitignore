@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual env
+.venv/
+
+# Environment variables
+.env
+
+# Logs (keep folder)
+logs/*
+!logs/.gitkeep
+
+# MLflow (tracked via Dagshub)
+mlruns/
+mlartifacts/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# DVC internal
+.dvc/cache/
