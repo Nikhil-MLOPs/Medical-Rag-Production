@@ -1,0 +1,10 @@
+stages:
+  ingest:
+    cmd: python -m src.ingestion.run
+    deps:
+      - src/ingestion
+      - src/processing
+      - configs/ingestion.yaml
+      - data/raw
+    outs:
+      - data/interim/clean_documents.json

@@ -1,0 +1,29 @@
+schema: '2.0'
+stages:
+  ingest:
+    cmd: python -m src.ingestion.run
+    deps:
+    - path: configs/ingestion.yaml
+      hash: md5
+      md5: 18039dff1fb4fd40d0f946da44cbbf96
+      size: 210
+    - path: data/raw
+      hash: md5
+      md5: f28f61707226ec036256a3f243aafc1f.dir
+      size: 64360730
+      nfiles: 5
+    - path: src/ingestion
+      hash: md5
+      md5: f31cbf4b3d0afeea45d2b42ec2703c27.dir
+      size: 5371
+      nfiles: 4
+    - path: src/processing
+      hash: md5
+      md5: 95ebf6fa34138b4b8f6b2c26b8a8f2bc.dir
+      size: 2460
+      nfiles: 4
+    outs:
+    - path: data/interim/clean_documents.json
+      hash: md5
+      md5: 35b46ef8b25d626b11e9dc1284339a01
+      size: 17870730
