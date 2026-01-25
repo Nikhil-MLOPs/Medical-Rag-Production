@@ -8,3 +8,21 @@ stages:
       - data/raw
     outs:
       - data/interim/clean_documents.json
+  
+  chunk:
+    cmd: python -m src.chunking.run
+    deps:
+      - src/chunking
+      - configs/chunking.yaml
+      - data/interim/clean_documents.json
+    outs:
+      - data/processed/chunks.json
+
+  embed:
+    cmd: python -m src.embeddings.run
+    deps:
+      - src/embeddings
+      - configs/embeddings.yaml
+      - data/processed/chunks.json
+    outs:
+      - artifacts/chroma

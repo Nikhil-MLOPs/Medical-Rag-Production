@@ -27,3 +27,46 @@ stages:
       hash: md5
       md5: 35b46ef8b25d626b11e9dc1284339a01
       size: 17870730
+  chunk:
+    cmd: python -m src.chunking.run
+    deps:
+    - path: configs/chunking.yaml
+      hash: md5
+      md5: abb2434bf79c9f44ba4a774942b1b199
+      size: 182
+    - path: data/interim/clean_documents.json
+      hash: md5
+      md5: 35b46ef8b25d626b11e9dc1284339a01
+      size: 17870730
+    - path: src/chunking
+      hash: md5
+      md5: 96cc9a5e6a55fc449e9ef8db3c50816b.dir
+      size: 3580
+      nfiles: 2
+    outs:
+    - path: data/processed/chunks.json
+      hash: md5
+      md5: 95e988d72b9ad0294eb6407634c04a9f
+      size: 28096741
+  embed:
+    cmd: python -m src.embeddings.run
+    deps:
+    - path: configs/embeddings.yaml
+      hash: md5
+      md5: 6ddd4772e43aeca3a9bbc3cbb212e8b9
+      size: 155
+    - path: data/processed/chunks.json
+      hash: md5
+      md5: 95e988d72b9ad0294eb6407634c04a9f
+      size: 28096741
+    - path: src/embeddings
+      hash: md5
+      md5: 6f09f1300b76248634b3c3d453ceded7.dir
+      size: 3964
+      nfiles: 2
+    outs:
+    - path: artifacts/chroma
+      hash: md5
+      md5: d51daca165179fe913fb94dcd5cfcef3.dir
+      size: 249340320
+      nfiles: 6
