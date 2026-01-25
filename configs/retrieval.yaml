@@ -1,0 +1,11 @@
+retriever:
+  top_k: 4
+  score_threshold: 0.2
+
+cache:
+  enabled: true
+  ttl_seconds: 3600
+
+memory:
+  type: conversation_buffer
+  max_turns: 6

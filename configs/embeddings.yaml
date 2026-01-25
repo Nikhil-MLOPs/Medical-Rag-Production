@@ -1,0 +1,7 @@
+embeddings:
+  model_name: sentence-transformers/all-MiniLM-L6-v2
+  batch_size: 256
+
+vectorstore:
+  type: chroma
+  persist_directory: artifacts/chroma

@@ -1,0 +1,11 @@
+pdf:
+  input_dir: data/raw
+  output_path: data/interim/clean_documents.json
+
+filters:
+  skip_pages_before: 30
+  skip_pages_after: 4066
+
+cleaning:
+  remove_multiple_spaces: true
+  min_text_length: 50
